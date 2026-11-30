@@ -42,6 +42,17 @@ The app shows a SHAP waterfall for every prediction, so you can see which inputs
 
 The original data description says `0 = male, 1 = female`. WHO cutoffs are roughly 13 g/dL for men and 12 g/dL for women, but in this data the higher cutoff (13.5) applies to Gender=1. The encoding may be reversed, so the app shows the raw code instead of a label.
 
+## Tools and technology
+
+| Area | Stack |
+|---|---|
+| Analysis and ML | Python, pandas, NumPy, scikit-learn (Pipelines, StratifiedKFold CV, permutation importance), Jupyter |
+| Models | Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, KNN |
+| Explainability | SHAP (TreeExplainer, beeswarm, waterfall), Matplotlib, Seaborn |
+| App | Streamlit, joblib |
+| Front end | Hand coded HTML, CSS and vanilla JavaScript, custom SVG charts, responsive light and dark design |
+| Workflow | Git, GitHub, GitHub Pages |
+
 ## Project structure
 
 ```

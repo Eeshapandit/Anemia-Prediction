@@ -66,6 +66,8 @@ button.ghost{background:transparent;color:var(--ink)}
 .small{font-size:13px;color:var(--mute)}
 ol.take{padding-left:1.3em;max-width:70ch}ol.take li{margin-bottom:10px}
 footer{border-top:6px solid var(--rule)}
+.stack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px 32px;margin:6px 0 28px}
+.stack-grid b{display:block;font-size:15px;margin-bottom:2px}.stack-grid span{font-size:14px;color:var(--mute)}
 a{color:var(--blue)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar,.dot{transition:none!important}}
 </style>
@@ -160,7 +162,15 @@ a{color:var(--blue)}
 </div></section>
 
 <footer class="band"><div class="wrap">
- <p><b>Stack</b> Python, pandas, scikit-learn, SHAP, Streamlit. This page: plain HTML, CSS and SVG.</p>
+ <div class="num">Tools and technology</div>
+ <div class="stack-grid">
+  <div><b>Analysis and ML</b><span>Python, pandas, NumPy, scikit-learn (Pipelines, StratifiedKFold CV, permutation importance), Jupyter</span></div>
+  <div><b>Models</b><span>Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, KNN</span></div>
+  <div><b>Explainability</b><span>SHAP (TreeExplainer, beeswarm, waterfall), Matplotlib, Seaborn</span></div>
+  <div><b>App</b><span>Streamlit prediction app with per prediction SHAP explanations, joblib</span></div>
+  <div><b>Front end</b><span>Hand coded HTML, CSS and vanilla JavaScript, custom SVG charts, responsive light and dark design</span></div>
+  <div><b>Workflow</b><span>Git, GitHub, GitHub Pages</span></div>
+ </div>
  <p><a href="https://github.com/Eeshapandit/Anemia-Prediction">Code, notebook and Streamlit app on GitHub</a></p>
  <p class="small">For learning purposes only. Not a medical tool.</p>
 </div></footer>
