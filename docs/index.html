@@ -67,6 +67,11 @@ button.ghost{background:transparent;color:var(--ink)}
 ol.take{padding-left:1.3em;max-width:70ch}ol.take li{margin-bottom:10px}
 footer{border-top:6px solid var(--rule)}
 .stack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px 32px;margin:6px 0 28px}
+.hire{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;border-top:1px solid var(--line);padding:28px 0 20px;margin:20px 0}
+@media(max-width:760px){.hire{grid-template-columns:minmax(0,1fr)}}
+.socials{display:flex;flex-wrap:wrap;gap:10px}
+.socials a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.socials a:hover{background:var(--ink);color:var(--bg)}
 .stack-grid b{display:block;font-size:15px;margin-bottom:2px}.stack-grid span{font-size:14px;color:var(--mute)}
 a{color:var(--blue)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar,.dot{transition:none!important}}
@@ -75,7 +80,7 @@ a{color:var(--blue)}
 <body>
 
 <header class="band"><div class="wrap">
- <div class="slip"><span>Specimen <b>anemia.csv</b></span><span>Records <b>534 unique</b></span><span>Tests <b>Hb · MCH · MCHC · MCV</b></span><span>Analyst <b>Eesha Pandit</b></span></div>
+ <div class="slip"><span>Specimen <b>anemia.csv</b></span><span>Records <b>534 unique</b></span><span>Tests <b>Hb · MCH · MCHC · MCV</b></span><span>Analyst <b>Eesha Pandit</b></span><span><a href="#contact">Open to Data Engineer and FDE roles</a></span></div>
  <h1 style="margin-top:22px">We hit 100% accuracy. That was the red flag.</h1>
  <p class="lede">A routine anemia classifier from blood test values scored perfectly. Instead of celebrating, I asked why. This is what the data was hiding, in six short chapters.</p>
  <div class="figs">
@@ -172,6 +177,17 @@ a{color:var(--blue)}
   <div><b>Workflow</b><span>Git, GitHub, GitHub Pages</span></div>
  </div>
  <p><a href="https://github.com/Eeshapandit/Anemia-Prediction">Code, notebook and Streamlit app on GitHub</a></p>
+ <div class="hire" id="contact">
+  <div><div class="num">Let's talk</div>
+   <h2 style="font-size:clamp(24px,3vw,32px)">Open to Data Engineer and Forward Deployed Engineer roles</h2>
+   <p class="small" style="font-size:15px">Eesha Pandit. Healthcare data, pipelines, analytics and applied ML. If you're building something similar, I'd love to chat.</p></div>
+  <nav class="socials" aria-label="Contact links">
+   <a href="https://www.linkedin.com/in/eeshapanditt">LinkedIn</a>
+   <a href="https://github.com/Eeshapandit">GitHub</a>
+   <a href="https://eeshapanditt11.netlify.app">Portfolio</a>
+   <a href="mailto:eeshapanditt@gmail.com">eeshapanditt@gmail.com</a>
+  </nav>
+ </div>
  <p class="small">For learning purposes only. Not a medical tool.</p>
 </div></footer>
 

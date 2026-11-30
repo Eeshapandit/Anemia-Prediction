@@ -95,3 +95,9 @@ streamlit run app.py
 * Use a dataset with diagnosis based labels rather than a single lab cutoff.
 
 *For learning purposes only. Not a medical tool.*
+
+## About me
+
+**Eesha Pandit**, open to **Data Engineer** and **Forward Deployed Engineer** roles. I work with healthcare data, pipelines, analytics and applied ML. If you're building something similar, let's chat.
+
+[LinkedIn](https://www.linkedin.com/in/eeshapanditt) · [GitHub](https://github.com/Eeshapandit) · [Portfolio](https://eeshapanditt11.netlify.app) · eeshapanditt@gmail.com
