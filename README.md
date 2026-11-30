@@ -2,6 +2,8 @@
 
 Predicting anemia from complete blood count (CBC) values, with model comparison, SHAP explanations and a Streamlit app for live predictions.
 
+**Data story:** [The 100% Red Flag](https://eeshapandit.github.io/Anemia-Prediction/), an interactive scrollytelling page (`docs/index.html`, plain HTML/CSS/SVG).
+
 ## Key findings
 
 | | |
@@ -53,6 +55,7 @@ The original data description says `0 = male, 1 = female`. WHO cutoffs are rough
 │   ├── anemia_model.joblib             served pipeline (scaler + Decision Tree)
 │   └── metrics.json                    full CV and test metrics
 ├── app.py                              Streamlit prediction app
+├── docs/index.html                     interactive data story (GitHub Pages)
 └── requirements.txt
 ```
 

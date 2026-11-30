@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 100% Red Flag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical and calm, a data detective story told in six short chapters
+   IDEA: a lab report slip, reference ranges and specimen counts, read like evidence
+   PICTURE: every one of the 534 patients as a dot, hemoglobin by gender code, cutoffs drawn in
+   COLOUR and TYPE: white paper, ink, blood red for anemic, clinical blue for not; Archivo wide + Inter
+   LAYOUT: strict left edge, thick top rule, big hanging figures, full width charts */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#101318);--ink:light-dark(#111418,#e9ecf1);--mute:light-dark(#5b636e,#9aa3ae);
+ --rule:light-dark(#111418,#e9ecf1);--line:light-dark(#e3e6ea,#262b33);--soft:light-dark(#f4f5f7,#171b21);
+ --red:light-dark(#d1343f,#f0646d);--blue:light-dark(#2a64b0,#6f9be0);--panel:light-dark(#fff,#161a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+h1,h2{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px);max-width:16ch}
+h2{font-size:clamp(28px,3.6vw,40px);max-width:22ch;margin-bottom:14px}
+p{max-width:66ch;margin:0 0 14px}
+.slip{border-top:6px solid var(--rule);padding-top:14px;display:flex;flex-wrap:wrap;gap:6px 28px;font-size:13px;color:var(--mute)}
+.slip b{color:var(--ink);font-weight:600}
+.lede{font-size:18px;color:var(--mute);margin-top:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:0;margin:28px 0 8px;border-top:1px solid var(--line)}
+.figs div{padding:14px 18px 8px 0}
+.figs strong{display:block;font:800 clamp(34px,4.6vw,52px)/1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--mute)}
+.ch{border-top:1px solid var(--line)}
+.ch .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.ch .grid{grid-template-columns:minmax(0,1fr)}}
+.num{font:800 15px Archivo,sans-serif;font-stretch:112%;color:var(--red);margin-bottom:10px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:8px 0}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:7px 10px;border-radius:6px;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:2}
+.rows{display:grid;gap:10px;margin-top:8px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;font-size:14px}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{position:relative;height:22px;background:var(--soft);border-radius:4px}
+.bar{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--ink)}
+.dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--bg)}
+.row.hi .dot,.row.hi .bar{background:var(--red)}.row.hi{font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-left:calc(13em + 12px);margin-right:calc(4.2em + 12px)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 4em}.row .n{grid-column:1/-1}.axis{margin-left:0;margin-right:calc(4em + 12px)}}
+.dup{display:flex;height:46px;border-radius:4px;overflow:hidden;gap:2px;margin:16px 0 8px}
+.dup div{display:flex;align-items:center;padding:0 12px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px 24px;margin:16px 0}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+label b{color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+input[type=number],select{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);min-height:44px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.score{font:800 clamp(40px,6vw,64px)/1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
+.verdict{border-top:6px solid var(--rule);padding-top:16px}
+.verdict .score{color:var(--blue)}.verdict.yes .score{color:var(--red)}
+.small{font-size:13px;color:var(--mute)}
+ol.take{padding-left:1.3em;max-width:70ch}ol.take li{margin-bottom:10px}
+footer{border-top:6px solid var(--rule)}
+a{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar,.dot{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+ <div class="slip"><span>Specimen <b>anemia.csv</b></span><span>Records <b>534 unique</b></span><span>Tests <b>Hb · MCH · MCHC · MCV</b></span><span>Analyst <b>Eesha Pandit</b></span></div>
+ <h1 style="margin-top:22px">We hit 100% accuracy. That was the red flag.</h1>
+ <p class="lede">A routine anemia classifier from blood test values scored perfectly. Instead of celebrating, I asked why. This is what the data was hiding, in six short chapters.</p>
+ <div class="figs">
+  <div><strong>62%</strong><span>of raw rows were exact duplicates</span></div>
+  <div><strong>100%</strong><span>of labels follow one hemoglobin cutoff</span></div>
+  <div><strong>2 of 5</strong><span>features carry all the signal</span></div>
+ </div>
+ <div class="key"><span><i style="background:var(--blue)"></i>Not anemic</span><span><i style="background:var(--red)"></i>Anemic</span><span class="small">Each dot is one patient. Hover for values.</span></div>
+ <div class="fig" id="heroFig" style="min-height:clamp(320px,44vw,460px)"><svg id="hero" role="img" aria-label="Hemoglobin of 534 patients by gender code, colored by anemia label"></svg><div class="tip" id="tip"></div></div>
+</div></header>
+
+<section class="band ch" id="dupes"><div class="wrap grid">
+ <div><div class="num">Chapter 1</div><h2>Most of the data was a copy of itself</h2>
+ <p>The file had 1,421 rows. 887 of them were exact duplicates of another row. Leave them in and the same patient lands in both training and test sets, so the model is graded on answers it has already seen.</p>
+ <p>After removing them, 534 unique patients remain. Every result from here uses only those.</p></div>
+ <div><div class="dup" role="img" aria-label="534 unique rows versus 887 duplicates">
+   <div style="flex:534;background:var(--ink);color:var(--bg)">534 unique</div>
+   <div style="flex:887;background:var(--soft);color:var(--ink)">887 duplicates</div></div>
+  <p class="small">Classes after cleanup: 287 not anemic (54%), 247 anemic (46%). Balanced enough that no resampling is needed.</p></div>
+</div></section>
+
+<section class="band ch" id="signal"><div class="wrap grid">
+ <div><div class="num">Chapter 2</div><h2>One number does almost all the work</h2>
+ <p>Hemoglobin splits the two groups cleanly: anemic patients stop at 13.4 g/dL and healthy ones start at 12.0. MCV, the average size of a red cell, looks the same in both groups.</p>
+ <p>That makes clinical sense. MCV, MCH and MCHC describe <em>what kind</em> of anemia someone has, not <em>whether</em> they have it.</p></div>
+ <div><div class="key"><span><i style="background:var(--blue)"></i>Not anemic</span><span><i style="background:var(--red)"></i>Anemic</span></div>
+  <div class="fig" style="min-height:200px"><svg id="hHb" role="img" aria-label="Hemoglobin histogram by class"></svg></div>
+  <div class="fig" style="min-height:200px;margin-top:10px"><svg id="hMcv" role="img" aria-label="MCV histogram by class"></svg></div></div>
+</div></section>
+
+<section class="band ch" id="rule"><div class="wrap grid">
+ <div><div class="num">Chapter 3</div><h2>The labels were written by a rule</h2>
+ <p>Try to find a cutoff for each gender code that matches every label. Drag the sliders and watch the score.</p>
+ <div class="ctrl">
+  <div><label for="c0">Gender 0 cutoff <b id="c0v"></b></label><input type="range" id="c0" min="10" max="15" step="0.1" value="13"></div>
+  <div><label for="c1">Gender 1 cutoff <b id="c1v"></b></label><input type="range" id="c1" min="10" max="15" step="0.1" value="12"></div>
+ </div>
+ <button id="snap">Show me the rule</button>
+ <p class="small" style="margin-top:14px">Gender 0 below 12.0 g/dL and Gender 1 below 13.5 g/dL matches all 534 labels. Side note: WHO uses about 13 for men and 12 for women, so the gender coding in this dataset may be the reverse of its description.</p></div>
+ <div><div class="small">Labels matched</div><div class="score" id="ruleScore">0%</div>
+  <div class="small" id="ruleMiss" style="margin-bottom:10px"></div>
+  <div class="fig" style="min-height:340px"><svg id="ruleFig" role="img" aria-label="Patients with adjustable cutoff lines; misclassified patients highlighted"></svg></div></div>
+</div></section>
+
+<section class="band ch" id="models"><div class="wrap grid">
+ <div><div class="num">Chapter 4</div><h2>Every model rediscovered the same rule</h2>
+ <p>Six models, 5 fold stratified cross validation, scaling inside each pipeline so nothing leaks between folds. Trees nail it because a two step split, gender then hemoglobin, <em>is</em> the rule.</p>
+ <p>Plain logistic regression can't draw a different line per gender, so it trails slightly. KNN gets confused by the three features that carry no signal.</p></div>
+ <div><div class="small" style="margin-bottom:6px">Cross validated accuracy (axis starts at 90%)</div>
+  <div class="rows" id="modelRows"></div>
+  <div class="axis"><span>90%</span><span>95%</span><span>100%</span></div></div>
+</div></section>
+
+<section class="band ch" id="why"><div class="wrap grid">
+ <div><div class="num">Chapter 5</div><h2>Shuffle a feature, see what breaks</h2>
+ <p>Permutation importance scrambles one feature at a time and measures the drop in accuracy. Scramble hemoglobin and the model collapses. Scramble MCH, MCHC or MCV and nothing happens at all.</p>
+ <p>SHAP values in the notebook tell the same story patient by patient.</p></div>
+ <div><div class="small" style="margin-bottom:6px">Accuracy lost when shuffled, Random Forest</div><div class="rows" id="impRows"></div></div>
+</div></section>
+
+<section class="band ch" id="try"><div class="wrap grid">
+ <div><div class="num">Chapter 6</div><h2>Try the model</h2>
+ <p>This runs the served Decision Tree, converted back to real units. Only gender code and hemoglobin change the answer, which is the whole point.</p>
+ <div class="ctrl">
+  <div><label for="tg">Gender code</label><select id="tg"><option value="0">0</option><option value="1" selected>1</option></select></div>
+  <div><label for="th">Hemoglobin (g/dL)</label><input type="number" id="th" min="4" max="20" step="0.1" value="12.8"></div>
+  <div><label for="tmcv">MCV (fL)</label><input type="number" id="tmcv" min="50" max="120" step="0.1" value="85"></div>
+  <div><label for="tmch">MCH (pg)</label><input type="number" id="tmch" min="10" max="40" step="0.1" value="23"></div>
+ </div>
+ <p class="small">Tree splits: hemoglobin above 13.45 means not anemic. At or below 11.95 means anemic. In between, gender code decides.</p></div>
+ <div class="verdict" id="verdict"><div class="small">Prediction</div><div class="score" id="vText"></div>
+  <p id="vWhy" style="margin-top:10px"></p>
+  <div class="fig" style="min-height:120px"><svg id="gauge" role="img" aria-label="Where this hemoglobin value sits against the cutoff"></svg></div></div>
+</div></section>
+
+<section class="band ch" id="lessons"><div class="wrap">
+ <div class="num">What I took away</div><h2>A perfect score is a question, not an answer</h2>
+ <ol class="take">
+  <li><b>Clean before you score.</b> 62% duplicates would have quietly inflated every metric.</li>
+  <li><b>Look for the rule behind the label.</b> When a target is a lab cutoff, a model can only rediscover it.</li>
+  <li><b>Prefer the model you can read.</b> A depth 4 tree tied the best score and its logic fits in one sentence.</li>
+  <li><b>Ask a harder question next.</b> Predicting anemia <em>type</em> from MCV, MCH and MCHC is where those features finally matter.</li>
+ </ol>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <p><b>Stack</b> Python, pandas, scikit-learn, SHAP, Streamlit. This page: plain HTML, CSS and SVG.</p>
+ <p><a href="https://github.com/Eeshapandit/Anemia-Prediction">Code, notebook and Streamlit app on GitHub</a></p>
+ <p class="small">For learning purposes only. Not a medical tool.</p>
+</div></footer>
+
+<script>
+{
+const RAW="11490;01590;0901;01490;11470;01161;11271;11271;01410;11490;11301;01670;01340;01470;01590;11400;11590;11231;11540;01360;11650;11620;0691;11181;11101;11101;01071;11480;01210;11470;01121;11430;11430;01101;01191;11350;11490;01490;01161;01250;01450;11281;01280;01520;01610;01171;11670;11131;01530;11440;11311;11271;01480;01690;11470;01380;11081;11380;01240;01240;11640;11041;11151;11111;01670;01041;01630;11151;01370;01121;11271;11121;11071;01210;11660;01320;01440;11370;11071;01630;01320;11680;11650;01181;11281;01111;01520;01350;11091;01340;11600;01520;11141;01650;11161;01370;11291;11181;01550;11670;11450;01041;11041;11281;11440;11171;01480;11191;11151;01330;11311;01550;01590;11530;11630;11690;01280;01610;11650;01340;11680;01220;11540;01071;01260;11430;11171;11331;01630;01220;01260;11390;01121;11650;11101;11301;01690;11370;11680;01340;11370;01161;11370;01310;11111;11530;01580;11540;01460;11640;11241;11271;11091;11151;11281;11610;01310;01390;11390;11570;11560;11470;11400;11211;01111;01380;11171;11670;01390;11311;11111;11241;01550;01121;11041;11201;11520;01151;01590;01280;11051;11251;11620;01071;11480;01310;11670;01320;11051;11241;01490;01131;11500;11341;01480;01270;01460;11640;01680;01370;01480;11321;01031;11350;01061;11480;11570;11181;11570;11151;11301;01310;11460;01121;01460;01630;11470;01600;11101;11660;11141;11540;01111;01550;01041;01051;11670;01530;11630;01460;01340;11480;11600;11660;01560;11670;11071;01540;11261;11590;01081;01520;11271;11331;01051;01151;01041;11301;11231;01181;01031;01101;11251;0661;11001;11211;0891;0921;0991;11171;11181;11201;01111;1901;1961;0841;01081;11231;0981;11301;11061;11171;0921;11251;0911;0781;01171;01041;11271;11191;11241;01151;1961;11071;11151;11191;01051;11201;01001;01121;11341;0861;0751;11241;11081;01191;11520;01530;11251;11520;01460;11360;11350;01310;01520;11061;01290;11291;01660;11251;01051;11430;11400;11071;01400;01680;11550;11291;01260;01550;11281;11321;11390;01171;11201;11251;01260;11141;01490;11490;01210;11111;11580;11410;11321;01640;11041;11630;11490;01530;01430;01240;11031;11660;11271;01480;01270;11261;01320;11341;11151;01590;01151;01071;01470;01670;01420;11111;01320;01131;01480;11600;01650;11341;01570;01470;11600;11031;01131;11370;01071;01131;01470;11121;11251;01540;01500;01560;11540;11301;01580;11221;01091;01290;01240;01061;01490;01400;01210;01350;11510;01191;01470;01310;01111;01350;11201;01650;01520;11341;11590;11211;01450;01340;11640;11460;11380;11261;01151;11251;11660;11271;01680;11430;01081;01260;01680;11071;11590;01071;01141;11610;01450;11620;01620;11221;11500;11161;11121;01171;01640;01550;01330;11610;01111;11081;01091;01580;11331;11680;11111;01250;11251;01081;11051;11191;11321;11480;01141;11091;01480;11550;11590;11670;11251;01330;01380;01230;01121;01071;01500;11181;01680;01680;11081;11520;11141;11610;11081;01061;11261;11341;01660;11331;11460;01340;01300;11281;01061;01430;11311;01310;01550;01400;11530;11430;01111;11440;01200;01171;11271;11221;11520;01200;11151;11510;01151;01280;11510;11151;11500;01320;11311;01660;01360;11370;11281;01430;11440;01400;01680;01690;11231;11161;01171;11291;01500;01360;01121;01161;11211;01600;01320;01300;11321;01061;11211;11311;01430;01181;11510;11480;11321;11301";
+const P=RAW.split(';').map(s=>({g:+s[0],r:+s[s.length-1],hb:+s.slice(1,-1)/10}));
+const $=id=>document.getElementById(id);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const col=r=>r?'var(--red)':'var(--blue)';
+// deterministic jitter
+const jit=P.map((_,i)=>{const x=Math.sin(i*12.9898)*43758.5453;return x-Math.floor(x)-0.5});
+const narrow=()=>innerWidth<520;
+
+function strip(svg,opts){
+ const W=svg.clientWidth,H=svg.clientHeight,m={l:46,r:narrow()?12:110,t:14,b:34};
+ const iw=W-m.l-m.r,ih=H-m.t-m.b,y=v=>m.t+ih*(1-(v-6)/(17.5-6));
+ const xc=g=>m.l+iw*(g?0.75:0.25),band=iw*0.36;
+ let s='';
+ for(let v=6;v<=17;v+=2)s+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`;
+ s+=`<text x="${m.l-8}" y="${m.t-2}" text-anchor="end" font-size="12" fill="var(--mute)">g/dL</text>`;
+ [0,1].forEach(g=>s+=`<text x="${xc(g)}" y="${H-10}" text-anchor="middle" font-size="13" fill="var(--ink)">Gender ${g}</text>`);
+ const cut=opts.cut;
+ P.forEach((p,i)=>{
+  const wrong=cut&&((p.hb<cut[p.g])!=(p.r==1));
+  const rr=opts.r||3.6;
+  s+=`<circle data-i="${i}" cx="${(xc(p.g)+jit[i]*band).toFixed(1)}" cy="${y(p.hb).toFixed(1)}" r="${wrong?rr+1.6:rr}" fill="${col(p.r)}" fill-opacity="${cut&&!wrong?0.35:0.85}" stroke="${wrong?'var(--ink)':'var(--bg)'}" stroke-width="${wrong?2:1}"/>`;
+ });
+ if(cut)[0,1].forEach(g=>{const yy=y(cut[g]);
+  s+=`<line x1="${xc(g)-band/2-10}" x2="${xc(g)+band/2+10}" y1="${yy}" y2="${yy}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/>`;
+  if(!narrow())s+=`<text x="${xc(g)+band/2+16}" y="${yy+4}" font-size="13" font-weight="600" fill="var(--ink)">${cut[g].toFixed(1)}</text>`;});
+ if(opts.hero&&!narrow()){
+  s+=`<text x="${xc(1)+band/2+16}" y="${y(13.5)+4}" font-size="13" fill="var(--mute)">all red</text><text x="${xc(1)+band/2+16}" y="${y(13.5)+20}" font-size="13" fill="var(--mute)">below 13.5</text>`;
+  s+=`<text x="${xc(0)+band/2+16}" y="${y(12)+4}" font-size="13" fill="var(--mute)">all red</text><text x="${xc(0)+band/2+16}" y="${y(12)+20}" font-size="13" fill="var(--mute)">below 12.0</text>`;
+ }
+ svg.innerHTML=s;
+}
+
+// hero
+const hero=$('hero'),tip=$('tip');
+const drawHero=()=>strip(hero,{hero:true,r:4});
+const roH=new ResizeObserver(drawHero);roH.observe(hero);
+hero.addEventListener('pointermove',e=>{
+ const c=e.target.closest('circle');if(!c){tip.style.opacity=0;return}
+ const p=P[+c.dataset.i],b=$('heroFig').getBoundingClientRect();
+ tip.textContent=`Gender ${p.g} · Hb ${p.hb.toFixed(1)} g/dL · ${p.r?'Anemic':'Not anemic'}`;
+ let x=e.clientX-b.left+12;if(x>b.width-210)x-=230;
+ tip.style.left=x+'px';tip.style.top=(e.clientY-b.top-36)+'px';tip.style.opacity=1;
+});
+hero.addEventListener('pointerleave',()=>tip.style.opacity=0);
+
+// histograms
+const H={hb:{lo:6.5,w:0.5,a:[0,0,0,0,0,0,0,0,0,0,0,13,15,26,29,25,45,35,30,29,40],b:[2,0,2,1,2,5,4,15,41,41,48,22,35,29,0,0,0,0,0,0,0],t:'Hemoglobin, g/dL'},
+ mcv:{lo:68,w:2,a:[6,19,13,20,19,12,16,23,17,13,23,16,18,20,19,16,17],b:[4,17,17,11,19,22,13,16,9,21,11,11,13,11,13,15,24],t:'MCV, fL'}};
+function hist(svg,d){
+ const W=svg.clientWidth,Hh=svg.clientHeight,m={l:10,r:10,t:22,b:26},n=d.a.length;
+ const iw=W-m.l-m.r,ih=Hh-m.t-m.b,mx=Math.max(...d.a,...d.b),bw=iw/n;
+ let s=`<text x="${m.l}" y="14" font-size="13" font-weight="600" fill="var(--ink)">${d.t}</text>`;
+ const draw=(arr,c,op)=>arr.forEach((v,i)=>{if(!v)return;const h=ih*v/mx;s+=`<path d="M${m.l+i*bw+1},${m.t+ih}V${m.t+ih-h+3}q0,-3 3,-3h${Math.max(bw-8,1)}q3,0 3,3V${m.t+ih}Z" fill="${c}" fill-opacity="${op}"><title>${d.lo+i*d.w}–${d.lo+(i+1)*d.w}: ${v}</title></path>`});
+ draw(d.a,'var(--blue)',0.55);draw(d.b,'var(--red)',0.75);
+ s+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${m.t+ih}" y2="${m.t+ih}" stroke="var(--mute)"/>`;
+ const step=narrow()?4:2;
+ for(let i=0;i<=n;i+=step)s+=`<text x="${m.l+i*bw}" y="${Hh-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${+(d.lo+i*d.w).toFixed(1)}</text>`;
+ svg.innerHTML=s;
+}
+const roHist=new ResizeObserver(()=>{hist($('hHb'),H.hb);hist($('hMcv'),H.mcv)});roHist.observe($('hHb'));roHist.observe($('hMcv'));
+
+// rule game
+const ruleFig=$('ruleFig');
+function rule(){
+ const c=[+$('c0').value,+$('c1').value];
+ $('c0v').textContent=c[0].toFixed(1)+' g/dL';$('c1v').textContent=c[1].toFixed(1)+' g/dL';
+ const miss=P.filter(p=>(p.hb<c[p.g])!=(p.r==1)).length;
+ $('ruleScore').textContent=((P.length-miss)/P.length*100).toFixed(1)+'%';
+ $('ruleScore').style.color=miss?'var(--ink)':'var(--red)';
+ $('ruleMiss').textContent=miss?`${miss} patients misclassified, outlined in black`:'Every label matched. The target is a lookup rule.';
+ strip(ruleFig,{cut:c,r:3.2});
+}
+['c0','c1'].forEach(id=>$(id).addEventListener('input',rule));
+$('snap').addEventListener('click',()=>{$('c0').value=12;$('c1').value=13.5;rule()});
+const roR=new ResizeObserver(rule);roR.observe(ruleFig);
+
+// models
+const M=[['Decision Tree (depth 4)',.998,1],['Gradient Boosting',.998],['Random Forest',.995],['Logistic Reg. + interactions',.988],['Logistic Regression',.986],['KNN (k = 15)',.937]];
+$('modelRows').innerHTML=M.map(([n,v,hi])=>`<div class="row${hi?' hi':''}"><span class="n">${n}${hi?' · served':''}</span><div class="track"><div class="dot" style="left:${(v-.9)/.1*100}%"></div></div><span class="v">${(v*100).toFixed(1)}%</span></div>`).join('');
+const I=[['Hemoglobin',.435,1],['Gender code',.149,1],['MCH',0],['MCHC',0],['MCV',0]];
+$('impRows').innerHTML=I.map(([n,v,hi])=>`<div class="row${hi?' hi':''}"><span class="n">${n}</span><div class="track"><div class="bar" style="width:${v/.45*100}%"></div></div><span class="v">${v?'−'+(v*100).toFixed(1)+' pts':'0'}</span></div>`).join('');
+
+// predictor
+const gauge=$('gauge');
+function predict(){
+ const g=+$('tg').value,hb=parseFloat($('th').value);
+ if(isNaN(hb)){$('vText').textContent='—';$('vWhy').textContent='Enter a hemoglobin value.';gauge.innerHTML='';return}
+ const an=hb<=11.95||(hb<=13.45&&g===1);
+ $('verdict').classList.toggle('yes',an);
+ $('vText').textContent=an?'Anemic':'Not anemic';
+ $('vWhy').textContent=hb>13.45?`Hemoglobin ${hb.toFixed(1)} is above 13.45, so the tree says not anemic for either gender.`:hb<=11.95?`Hemoglobin ${hb.toFixed(1)} is at or below 11.95, so the tree says anemic for either gender.`:`Hemoglobin ${hb.toFixed(1)} sits in the gray zone, so gender code ${g} decides: ${an?'anemic':'not anemic'}. MCV and MCH were never consulted.`;
+ const W=gauge.clientWidth,Hg=gauge.clientHeight,l=12,r=W-12,x=v=>l+(r-l)*(Math.min(Math.max(v,6),17.5)-6)/11.5,cy=50;
+ let s=`<rect x="${x(6)}" y="${cy-8}" width="${x(11.95)-x(6)}" height="16" rx="4" fill="var(--red)" fill-opacity=".85"/>`;
+ s+=`<rect x="${x(11.95)+2}" y="${cy-8}" width="${x(13.45)-x(11.95)-4}" height="16" fill="var(--mute)" fill-opacity=".35"/>`;
+ s+=`<rect x="${x(13.45)}" y="${cy-8}" width="${x(17.5)-x(13.45)}" height="16" rx="4" fill="var(--blue)" fill-opacity=".85"/>`;
+ s+=`<text x="${(x(11.95)+x(13.45))/2}" y="${cy+30}" text-anchor="middle" font-size="12" fill="var(--mute)">gender decides</text>`;
+ [6,10,14,17.5].forEach(v=>s+=`<text x="${x(v)}" y="${cy+30}" text-anchor="${v==6?'start':v==17.5?'end':'middle'}" font-size="12" fill="var(--mute)">${v==10||v==14?v:''}</text>`);
+ s+=`<path d="M${x(hb)},${cy-12}l-7,-12h14z" fill="var(--ink)"/><text x="${Math.min(Math.max(x(hb),30),W-30)}" y="${cy-30}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${hb.toFixed(1)}</text>`;
+ gauge.innerHTML=s;
+}
+['tg','th','tmcv','tmch'].forEach(id=>$(id).addEventListener('input',predict));
+const roG=new ResizeObserver(predict);roG.observe(gauge);
+}
+</script>
+</body>
+</html>
